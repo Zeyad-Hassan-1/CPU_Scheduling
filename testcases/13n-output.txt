@@ -1,0 +1,8 @@
+FCFS
+Process    |  A  |  B  |
+Arrival    |  0  | 10  |
+Service    | 15  |  1  | Mean|
+Finish     | 15  | 16  |-----|
+Turnaround | 15  |  6  |10.50|
+NormTurn   | 1.00| 6.00| 3.50|
+

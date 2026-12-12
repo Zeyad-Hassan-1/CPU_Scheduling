@@ -1,0 +1,8 @@
+SRT
+Process    |  A  |  B  |
+Arrival    |  0  | 10  |
+Service    | 15  |  1  | Mean|
+Finish     | 16  | 11  |-----|
+Turnaround | 16  |  1  | 8.50|
+NormTurn   | 1.07| 1.00| 1.03|
+

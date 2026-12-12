@@ -1,0 +1,8 @@
+SPN
+Process    |  A  |  B  |
+Arrival    |  0  |  4  |
+Service    |  1  |  2  | Mean|
+Finish     |  1  |  6  |-----|
+Turnaround |  1  |  2  | 1.50|
+NormTurn   | 1.00| 1.00| 1.00|
+

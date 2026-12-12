@@ -1,0 +1,8 @@
+FB-1
+Process    |  A  |  B  |  C  |
+Arrival    |  0  |  1  |  2  |
+Service    |  3  |  2  |  1  | Mean|
+Finish     |  6  |  5  |  3  |-----|
+Turnaround |  6  |  4  |  1  | 3.67|
+NormTurn   | 2.00| 2.00| 1.00| 1.67|
+

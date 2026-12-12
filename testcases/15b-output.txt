@@ -1,0 +1,8 @@
+RR-2
+Process    |  A  |  B  |  C  |
+Arrival    |  0  |  1  |  2  |
+Service    |  3  |  2  |  1  | Mean|
+Finish     |  6  |  4  |  5  |-----|
+Turnaround |  6  |  3  |  3  | 4.00|
+NormTurn   | 2.00| 1.50| 3.00| 2.17|
+

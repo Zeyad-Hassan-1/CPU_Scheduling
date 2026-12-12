@@ -1,0 +1,167 @@
+Extra test cases (same naming as the official ones). Official cases are 01a-12a.
+Expected outputs were produced by an independent model that reproduces all 36 official outputs.
+Lines marked (model only) have no hand-worked timeline; everything else was also worked out by hand.
+
+13a: FCFS trace  - easy
+13b: FCFS stats  - easy
+13c: FCFS trace  - preempt
+13d: FCFS stats  - preempt
+13e: FCFS trace  - idlegap
+13f: FCFS stats  - idlegap
+13g: FCFS trace  - tie3
+13h: FCFS stats  - tie3
+13i: FCFS trace  - cut10
+13j: FCFS trace  - lateT
+13k: FCFS trace  - unsorted
+13l: FCFS stats  - unsorted
+13m: FCFS trace  - deep  (model only)
+13n: FCFS stats  - deep  (model only)
+14a: RR-1 trace  - easy
+14b: RR-1 stats  - easy
+14c: RR-1 trace  - preempt
+14d: RR-1 stats  - preempt
+14e: RR-1 trace  - idlegap
+14f: RR-1 stats  - idlegap
+14g: RR-1 trace  - tie3
+14h: RR-1 stats  - tie3
+14i: RR-1 trace  - cut10
+14j: RR-1 trace  - lateT
+14k: RR-1 trace  - unsorted
+14l: RR-1 stats  - unsorted
+14m: RR-1 trace  - deep  (model only)
+14n: RR-1 stats  - deep  (model only)
+15a: RR-2 trace  - easy
+15b: RR-2 stats  - easy
+15c: RR-2 trace  - preempt
+15d: RR-2 stats  - preempt
+15e: RR-2 trace  - idlegap
+15f: RR-2 stats  - idlegap
+15g: RR-2 trace  - tie3
+15h: RR-2 stats  - tie3
+15i: RR-2 trace  - cut10  (model only)
+15j: RR-2 trace  - lateT
+15k: RR-2 trace  - unsorted
+15l: RR-2 stats  - unsorted
+15m: RR-2 trace  - deep  (model only)
+15n: RR-2 stats  - deep  (model only)
+16a: SPN trace  - easy
+16b: SPN stats  - easy
+16c: SPN trace  - preempt
+16d: SPN stats  - preempt
+16e: SPN trace  - idlegap
+16f: SPN stats  - idlegap
+16g: SPN trace  - tie3
+16h: SPN stats  - tie3
+16i: SPN trace  - cut10
+16j: SPN trace  - lateT
+16k: SPN trace  - unsorted
+16l: SPN stats  - unsorted
+16m: SPN trace  - deep  (model only)
+16n: SPN stats  - deep  (model only)
+17a: SRT trace  - easy
+17b: SRT stats  - easy
+17c: SRT trace  - preempt
+17d: SRT stats  - preempt
+17e: SRT trace  - idlegap
+17f: SRT stats  - idlegap
+17g: SRT trace  - tie3
+17h: SRT stats  - tie3
+17i: SRT trace  - cut10
+17j: SRT trace  - lateT
+17k: SRT trace  - unsorted
+17l: SRT stats  - unsorted
+17m: SRT trace  - deep  (model only)
+17n: SRT stats  - deep  (model only)
+18a: HRRN trace  - easy
+18b: HRRN stats  - easy
+18c: HRRN trace  - preempt
+18d: HRRN stats  - preempt
+18e: HRRN trace  - idlegap
+18f: HRRN stats  - idlegap
+18g: HRRN trace  - tie3
+18h: HRRN stats  - tie3
+18i: HRRN trace  - cut10
+18j: HRRN trace  - lateT
+18k: HRRN trace  - unsorted
+18l: HRRN stats  - unsorted
+18m: HRRN trace  - deep  (model only)
+18n: HRRN stats  - deep  (model only)
+19a: FB-1 trace  - easy
+19b: FB-1 stats  - easy
+19c: FB-1 trace  - preempt
+19d: FB-1 stats  - preempt
+19e: FB-1 trace  - idlegap
+19f: FB-1 stats  - idlegap
+19g: FB-1 trace  - tie3
+19h: FB-1 stats  - tie3
+19i: FB-1 trace  - cut10
+19j: FB-1 trace  - lateT
+19k: FB-1 trace  - unsorted
+19l: FB-1 stats  - unsorted
+19m: FB-1 trace  - deep
+19n: FB-1 stats  - deep
+20a: FB-2i trace  - easy
+20b: FB-2i stats  - easy
+20c: FB-2i trace  - preempt
+20d: FB-2i stats  - preempt
+20e: FB-2i trace  - idlegap
+20f: FB-2i stats  - idlegap
+20g: FB-2i trace  - tie3
+20h: FB-2i stats  - tie3
+20i: FB-2i trace  - cut10  (model only)
+20j: FB-2i trace  - lateT
+20k: FB-2i trace  - unsorted
+20l: FB-2i stats  - unsorted
+20m: FB-2i trace  - deep
+20n: FB-2i stats  - deep
+21a: Aging trace - A3 vs B1 q=1
+21b: Aging trace - equal priority q=1
+21c: Aging trace - equal priority q=2
+21d: Aging trace - single process
+21e: Aging trace - idle start
+22a: all policies trace - random set 1
+22b: all policies trace - random set 2
+22c: all policies trace - random set 3
+22d: all policies trace - random set 4
+22e: all policies trace - random set 5
+22f: all policies trace - random set 6
+22g: all policies trace - random set 7
+22h: all policies trace - random set 8
+22i: all policies trace - random set 9
+22j: all policies trace - random set 10
+22k: all policies trace - random set 11
+22l: all policies trace - random set 12
+22m: all policies trace - random set 13
+22n: all policies trace - random set 14
+22o: all policies trace - random set 15
+22p: all policies trace - random set 16
+22q: all policies trace - random set 17
+22r: all policies trace - random set 18
+22s: all policies trace - random set 19
+22t: all policies trace - random set 20
+22u: all policies trace - random set 21
+22v: all policies trace - random set 22
+22w: all policies trace - random set 23
+22x: all policies trace - random set 24
+23a: all policies stats - random set 1
+23b: all policies stats - random set 2
+23c: all policies stats - random set 3
+23d: all policies stats - random set 4
+23e: all policies stats - random set 5
+23f: all policies stats - random set 6
+23g: all policies stats - random set 7
+23h: all policies stats - random set 8
+23i: all policies stats - random set 9
+23j: all policies stats - random set 10
+23k: all policies stats - random set 11
+23l: all policies stats - random set 12
+24a: Aging q=2 trace - random set 1
+24b: Aging q=3 trace - random set 2
+24c: Aging q=1 trace - random set 3
+24d: Aging q=1 trace - random set 4
+24e: Aging q=1 trace - random set 5
+24f: Aging q=3 trace - random set 6
+24g: Aging q=3 trace - random set 7
+24h: Aging q=3 trace - random set 8
+24i: Aging q=3 trace - random set 9
+24j: Aging q=3 trace - random set 10
