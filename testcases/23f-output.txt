@@ -1,64 +1,64 @@
 FCFS
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 13  |  8  | 18  | 24  | 26  |-----|
-Turnaround |  9  |  5  | 14  | 20  | 18  |13.20|
-NormTurn   | 1.80| 1.00| 2.80| 3.33| 9.00| 3.59|
+Finish     |  8  | 13  | 18  | 24  | 26  |-----|
+Turnaround |  5  |  9  | 14  | 20  | 18  |13.20|
+NormTurn   | 1.00| 1.80| 2.80| 3.33| 9.00| 3.59|
 
 RR-1
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 23  | 22  | 24  | 26  | 17  |-----|
+Finish     | 22  | 23  | 24  | 26  | 17  |-----|
 Turnaround | 19  | 19  | 20  | 22  |  9  |17.80|
 NormTurn   | 3.80| 3.80| 4.00| 3.67| 4.50| 3.95|
 
 RR-3
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 21  | 17  | 23  | 26  | 19  |-----|
-Turnaround | 17  | 14  | 19  | 22  | 11  |16.60|
-NormTurn   | 3.40| 2.80| 3.80| 3.67| 5.50| 3.83|
+Finish     | 17  | 21  | 23  | 26  | 19  |-----|
+Turnaround | 14  | 17  | 19  | 22  | 11  |16.60|
+NormTurn   | 2.80| 3.40| 3.80| 3.67| 5.50| 3.83|
 
 SPN
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 15  |  8  | 20  | 26  | 10  |-----|
-Turnaround | 11  |  5  | 16  | 22  |  2  |11.20|
-NormTurn   | 2.20| 1.00| 3.20| 3.67| 1.00| 2.21|
+Finish     |  8  | 15  | 20  | 26  | 10  |-----|
+Turnaround |  5  | 11  | 16  | 22  |  2  |11.20|
+NormTurn   | 1.00| 2.20| 3.20| 3.67| 1.00| 2.21|
 
 SRT
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 15  |  8  | 20  | 26  | 10  |-----|
-Turnaround | 11  |  5  | 16  | 22  |  2  |11.20|
-NormTurn   | 2.20| 1.00| 3.20| 3.67| 1.00| 2.21|
+Finish     |  8  | 15  | 20  | 26  | 10  |-----|
+Turnaround |  5  | 11  | 16  | 22  |  2  |11.20|
+NormTurn   | 1.00| 2.20| 3.20| 3.67| 1.00| 2.21|
 
 HRRN
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 13  |  8  | 20  | 26  | 15  |-----|
-Turnaround |  9  |  5  | 16  | 22  |  7  |11.80|
-NormTurn   | 1.80| 1.00| 3.20| 3.67| 3.50| 2.63|
+Finish     |  8  | 13  | 20  | 26  | 15  |-----|
+Turnaround |  5  |  9  | 16  | 22  |  7  |11.80|
+NormTurn   | 1.00| 1.80| 3.20| 3.67| 3.50| 2.63|
 
 FB-1
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 23  | 22  | 24  | 26  | 13  |-----|
+Finish     | 22  | 23  | 24  | 26  | 13  |-----|
 Turnaround | 19  | 19  | 20  | 22  |  5  |17.00|
 NormTurn   | 3.80| 3.80| 4.00| 3.67| 2.50| 3.55|
 
 FB-2i
 Process    |  A  |  B  |  C  |  D  |  E  |
-Arrival    |  4  |  3  |  4  |  4  |  8  |
+Arrival    |  3  |  4  |  4  |  4  |  8  |
 Service    |  5  |  5  |  5  |  6  |  2  | Mean|
-Finish     | 21  | 19  | 23  | 26  | 17  |-----|
-Turnaround | 17  | 16  | 19  | 22  |  9  |16.60|
-NormTurn   | 3.40| 3.20| 3.80| 3.67| 4.50| 3.71|
+Finish     | 19  | 21  | 23  | 26  | 17  |-----|
+Turnaround | 16  | 17  | 19  | 22  |  9  |16.60|
+NormTurn   | 3.20| 3.40| 3.80| 3.67| 4.50| 3.71|
 
