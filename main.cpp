@@ -12,7 +12,7 @@ static string label(const Policy& p) {
         case 5: return "HRRN";
         case 6: return "FB-1";
         case 7: return "FB-2i";
-        // default: return "Aging";
+        default: return "Aging";
     }
 }
 

@@ -10,6 +10,6 @@ Result simulate(int policy, int q, const vector<Proc>& P, int T) {
         case 5: return simulateHRRN(P, T);
         case 6: return simulateFB(P, T, false);
         case 7: return simulateFB(P, T, true);
-        // default: return simulateAging(P, q, T);
+        default: return simulateAging(P, q, T);
     }
 }
