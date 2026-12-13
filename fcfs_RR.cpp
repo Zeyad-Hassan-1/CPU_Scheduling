@@ -1,12 +1,6 @@
-#include <sstream>
-#include <iostream>
-#include <iomanip>
-#include <string>
-#include <vector>
-#include <queue>
+#include "common.h"
 
-using namespace std;
-
+namespace { // private to this file
 struct Process {
     string name;
     int arrival;
@@ -16,82 +10,21 @@ struct Process {
     int remaining;
 };
 
-void readProcesses(vector<Process>& processes, int n) {
-
-    string line;
-
-   
-    getline(cin, line);
-
-    for (int i = 0; i < n; i++) {
-
-        Process p;
-
-        getline(cin, line);
-
-        stringstream ss(line);
-
-        
-        getline(ss, p.name, ',');
-
-      
-        ss >> p.arrival;
-
-        
-        ss.ignore();
-
-        
-        ss >> p.service;
-
-        p.start = 0;
-        p.finish = 0;
-        p.remaining = p.service;
-
-        processes.push_back(p);
-    }
-}
-
-
-void sortByArrival(vector<Process>& processes) {
-
-    int n = processes.size();
-
-    for (int i = 0; i < n - 1; i++) {
-
-        for (int j = 0; j < n - i - 1; j++) {
-
-            if (processes[j].arrival > processes[j + 1].arrival) {
-
-                Process temp = processes[j];
-
-                processes[j] = processes[j + 1];
-
-                processes[j + 1] = temp;
-            }
-        }
-    }
-}
-
 void runFCFS(vector<Process>& processes) {
-
     int currentTime = 0;
 
-    for (size_t  i = 0; i < processes.size(); i++) {
-
-       
+    for (size_t i = 0; i < processes.size(); i++) {
         if (currentTime < processes[i].arrival) {
             currentTime = processes[i].arrival;
         }
 
         processes[i].start = currentTime;
-
         processes[i].finish = currentTime + processes[i].service;
-
         currentTime = processes[i].finish;
     }
 }
-void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vector<char>>& timeline) {
 
+void runRR(vector<Process>& processes, int quantum, int lastInstant, vector<vector<char>>& timeline) {
     queue<int> ready;
 
     int n = processes.size();
@@ -101,25 +34,19 @@ void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vecto
     int nextProcess = 0;
     int currentTime = 0;
 
-    
     timeline.resize(n, vector<char>(lastInstant + 1, ' '));
 
     while (completed < n) {
-
-       
         while (nextProcess < n && processes[nextProcess].arrival <= currentTime) {
-
             ready.push(nextProcess);
             nextProcess++;
         }
 
-        //  Check if the current process finished or used its quantum
+        // Check if the current process finished or used its quantum
         if (current != -1 && (processes[current].remaining == 0 || quantumLeft == 0)) {
-
             if (processes[current].remaining > 0) {
                 ready.push(current);
-            }
-            else {
+            } else {
                 completed++;
                 processes[current].finish = currentTime;
             }
@@ -127,18 +54,14 @@ void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vecto
             current = -1;
         }
 
-        //  Select the next process
+        // Select the next process
         if (current == -1 && !ready.empty()) {
-
             current = ready.front();
             ready.pop();
-
             quantumLeft = quantum;
         }
 
-        
         if (current != -1) {
-
             if (currentTime <= lastInstant) {
                 timeline[current][currentTime] = '*';
             }
@@ -146,21 +69,17 @@ void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vecto
             processes[current].remaining--;
             quantumLeft--;
 
-            
             if (processes[current].remaining == 0) {
                 processes[current].finish = currentTime + 1;
             }
         }
 
-        //  processes  waiting
+        // Processes waiting
         if (currentTime <= lastInstant) {
-
             for (int i = 0; i < n; i++) {
-
                 if (i != current &&
                     processes[i].arrival <= currentTime &&
                     processes[i].remaining > 0) {
-
                     timeline[i][currentTime] = '.';
                 }
             }
@@ -169,316 +88,63 @@ void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vecto
         currentTime++;
     }
 }
-
-void printTrace(vector<Process>& processes, int lastInstant) {
-
-    cout << "FCFS  ";
-
-    
-    for (int t = 0; t <= lastInstant; t++) {
-        cout << t % 10 << " ";
-    }
-
-    cout << endl;
-
-    cout << "------------------------------------------------" << endl;
-
-    
-    for (size_t  i = 0; i < processes.size(); i++) {
-
-        cout << left << setw(6) << processes[i].name;
-
-        for (int t = 0; t <= lastInstant; t++) {
-
-            cout << "|";
-
-            if (t >= processes[i].start && t < processes[i].finish) {
-                cout << "*";
-            }
-            else if (t >= processes[i].arrival && t < processes[i].start) {
-                cout << ".";
-            }
-            else {
-                cout << " ";
-            }
-        }
-
-        cout << endl;
-    }
-
-    cout << "------------------------------------------------" << endl;
-    cout << endl;
 }
 
-void printRRTrace(vector<Process>& processes,vector<vector<char>>& timeline,int lastInstant, int quantum) {
+Result simulateFCFS(const vector<Proc>& P, int T) {
+    int n = P.size();
 
-    cout << "RR-" << quantum << "  ";
-
-    for (int t = 0; t <= lastInstant; t++) {
-        cout << t % 10 << " ";
-    }
-
-    cout << endl;
-    cout << "------------------------------------------------" << endl;
-
-    for (size_t i = 0; i < processes.size(); i++) {
-
-        cout << left << setw(6) << processes[i].name;
-
-        for (int t = 0; t <= lastInstant; t++) {
-            cout << "|" << timeline[i][t];
-        }
-
-        cout << endl;
-    }
-
-    cout << "------------------------------------------------" << endl;
-    cout << endl;
-}
-
-
-void printRow(string title, vector<int>& values) {
-
-    cout << left << setw(11) << title << "|";
-
-    for (size_t i = 0; i < values.size(); i++) {
-        cout << " " << right << setw(2) << values[i] << "  |";
-    }
-
-    cout << endl;
-}
-
-
-void printStats(vector<Process>& processes) {
-
-    int n = processes.size();
-
-    vector<int> arrival;
-    vector<int> service;
-    vector<int> finish;
-    vector<int> turnaround;
-
-    double totalTurnaround = 0;
-    double totalNormTurn = 0;
-
-    
-    for (int i = 0; i < n; i++) {
-
-        arrival.push_back(processes[i].arrival);
-
-        service.push_back(processes[i].service);
-
-        finish.push_back(processes[i].finish);
-
-        int turn = processes[i].finish - processes[i].arrival;
-
-        turnaround.push_back(turn);
-
-        totalTurnaround += turn;
-
-        totalNormTurn += (double)turn / processes[i].service;
-    }
-       
-    
-   
-    cout << "FCFS" << endl;
-
-    cout << left << setw(11) << "Process" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << "  " << processes[i].name << "  |";
-    }
-
-    cout << endl;
-    
-
-     printRow("Arrival", arrival);
-    
-    
-    cout << left << setw(11) << "Service" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << service[i] << "  |";}
-
-    cout << " Mean|" << endl;
-
-    cout << left << setw(11) << "Finish" << "|"; 
-
-    for (int i = 0; i < n; i++) {
-      cout << " " << right << setw(2) << finish[i] << "  |";
-    }
-
-    cout << "-----|" << endl;
-
-    cout << left << setw(11) << "Turnaround" << "|";
-
-    for (int i = 0; i < n; i++) {
-       cout << " " << right << setw(2) << turnaround[i] << "  |";;
-    }
-
-    cout << fixed << setprecision(2);
-    cout << right << setw(5) << totalTurnaround / n << "|" << endl;
-
-    cout << left << setw(11) << "NormTurn" << "|";
-
-   for (int i = 0; i < n; i++) {
-
-     double normTurn = (double)turnaround[i] / service[i];
-
-     cout << right << fixed << setprecision(2)
-         << setw(5) << normTurn << "|";
-}
-
-     cout << right << fixed << setprecision(2)
-       << setw(5) << totalNormTurn / n << "|" << endl;
-       cout << endl;
-       }
-       
-void printRRStats(vector<Process>& processes, int quantum) {
-
-    int n = processes.size();
-
-    vector<int> arrival;
-    vector<int> service;
-    vector<int> finish;
-    vector<int> turnaround;
-
-    double totalTurnaround = 0;
-    double totalNormTurn = 0;
-
-    for (int i = 0; i < n; i++) {
-
-        arrival.push_back(processes[i].arrival);
-        service.push_back(processes[i].service);
-        finish.push_back(processes[i].finish);
-
-        int turn = processes[i].finish - processes[i].arrival;
-
-        turnaround.push_back(turn);
-
-        totalTurnaround += turn;
-        totalNormTurn += (double)turn / processes[i].service;
-    }
-
-    cout << "RR-" << quantum << endl;
-
-    cout << left << setw(11) << "Process" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << "  " << processes[i].name << "  |";
-    }
-
-    cout << endl;
-
-    printRow("Arrival", arrival);
-
-    cout << left << setw(11) << "Service" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << service[i] << "  |";
-    }
-
-    cout << " Mean|" << endl;
-
-    cout << left << setw(11) << "Finish" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << finish[i] << "  |";
-    }
-
-    cout << "-----|" << endl;
-
-    cout << left << setw(11) << "Turnaround" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << turnaround[i] << "  |";
-    }
-
-    cout << fixed << setprecision(2);
-    cout << right << setw(5) << totalTurnaround / n << "|" << endl;
-
-    cout << left << setw(11) << "NormTurn" << "|";
-
-    for (int i = 0; i < n; i++) {
-
-        double normTurn = (double)turnaround[i] / service[i];
-
-        cout << right << fixed << setprecision(2)
-             << setw(5) << normTurn << "|";
-    }
-
-    cout << right << fixed << setprecision(2)
-         << setw(5) << totalNormTurn / n << "|" << endl;
-
-    cout << endl;
-}       
-
-
-
-   int main() {
-
-    string mode;
-    string policyLine;
-
-    int lastInstant;
-    int n;
-
-    cin >> mode;
-    cin >> policyLine;
-    cin >> lastInstant;
-    cin >> n;
-
-    int policy = policyLine[0] - '0';
-    int quantum = 1;
-
-   
-    for (size_t  i = 0; i < policyLine.length(); i++) {
-
-        if (policyLine[i] == '-') {
-
-            quantum = 0;
-
-            for (size_t  j = i + 1; j < policyLine.length(); j++) {
-                quantum = quantum * 10 + (policyLine[j] - '0');
-            }
-
-            break;
-        }
-    }
-
+    // Input is already sorted by arrival in the shared driver.
     vector<Process> processes;
-
-    readProcesses(processes, n);
-
-    sortByArrival(processes);
-
-    if (policy == 1) {
-
-        runFCFS(processes);
-
-        if (mode == "trace") {
-            printTrace(processes, lastInstant);
-        }
-        else if (mode == "stats") {
-            printStats(processes);
-        }
+    for (int i = 0; i < n; i++) {
+        Process p;
+        p.name = string(1, P[i].name);
+        p.arrival = P[i].arrival;
+        p.service = P[i].service;
+        p.start = 0;
+        p.finish = 0;
+        p.remaining = p.service;
+        processes.push_back(p);
     }
 
-    else if (policy == 2) {
+    runFCFS(processes);
+
+    Result r{vector<int>(T, -1), vector<int>(n, -1)};
+    for (int i = 0; i < n; i++) {
+        if (processes[i].finish <= T) r.finish[i] = processes[i].finish;
+        for (int t = processes[i].start; t < processes[i].finish && t < T; t++) {
+            r.timeline[t] = i;
+        }
+    }
+    return r;
+}
+
+Result simulateRR(const vector<Proc>& P, int q, int T) {
+    int n = P.size();
+
+    // Input is already sorted by arrival in the shared driver.
+    vector<Process> processes;
+    for (int i = 0; i < n; i++) {
+        Process p;
+        p.name = string(1, P[i].name);
+        p.arrival = P[i].arrival;
+        p.service = P[i].service;
+        p.start = 0;
+        p.finish = 0;
+        p.remaining = p.service;
+        processes.push_back(p);
+    }
 
     vector<vector<char>> timeline;
+    runRR(processes, q, T, timeline);
 
-    runRR(processes, quantum, lastInstant, timeline);
-
-    if (mode == "trace") {
-        printRRTrace(processes, timeline, lastInstant, quantum);
+    Result r{vector<int>(T, -1), vector<int>(n, -1)};
+    for (int i = 0; i < n; i++) {
+        if (processes[i].finish <= T) r.finish[i] = processes[i].finish;
+        for (int t = 0; t < T; t++) {
+            if (timeline[i][t] == '*') r.timeline[t] = i;
+        }
     }
-    else if (mode == "stats") {
-        printRRStats(processes, quantum);
-    }
-}
-
-    return 0;
+    return r;
 }
 
 

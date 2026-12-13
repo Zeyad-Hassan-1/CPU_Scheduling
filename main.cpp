@@ -5,10 +5,10 @@ struct Policy { int id, q; };
 
 static string label(const Policy& p) {
     switch (p.id) {
-        // case 1: return "FCFS";
-        // case 2: return "RR-" + to_string(p.q);
-        // case 3: return "SPN";
-        // case 4: return "SRT";
+        case 1: return "FCFS";
+        case 2: return "RR-" + to_string(p.q);
+        case 3: return "SPN";
+        case 4: return "SRT";
         case 5: return "HRRN";
         case 6: return "FB-1";
         case 7: return "FB-2i";
