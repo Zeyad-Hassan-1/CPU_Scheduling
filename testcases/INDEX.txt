@@ -12,10 +12,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 13h: FCFS stats  - tie3
 13i: FCFS trace  - cut10
 13j: FCFS trace  - lateT
-13k: FCFS trace  - unsorted
-13l: FCFS stats  - unsorted
-13m: FCFS trace  - deep  (model only)
-13n: FCFS stats  - deep  (model only)
+13k: FCFS trace  - deep  (model only)
+13l: FCFS stats  - deep  (model only)
 14a: RR-1 trace  - easy
 14b: RR-1 stats  - easy
 14c: RR-1 trace  - preempt
@@ -26,10 +24,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 14h: RR-1 stats  - tie3
 14i: RR-1 trace  - cut10
 14j: RR-1 trace  - lateT
-14k: RR-1 trace  - unsorted
-14l: RR-1 stats  - unsorted
-14m: RR-1 trace  - deep  (model only)
-14n: RR-1 stats  - deep  (model only)
+14k: RR-1 trace  - deep  (model only)
+14l: RR-1 stats  - deep  (model only)
 15a: RR-2 trace  - easy
 15b: RR-2 stats  - easy
 15c: RR-2 trace  - preempt
@@ -40,10 +36,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 15h: RR-2 stats  - tie3
 15i: RR-2 trace  - cut10  (model only)
 15j: RR-2 trace  - lateT
-15k: RR-2 trace  - unsorted
-15l: RR-2 stats  - unsorted
-15m: RR-2 trace  - deep  (model only)
-15n: RR-2 stats  - deep  (model only)
+15k: RR-2 trace  - deep  (model only)
+15l: RR-2 stats  - deep  (model only)
 16a: SPN trace  - easy
 16b: SPN stats  - easy
 16c: SPN trace  - preempt
@@ -54,10 +48,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 16h: SPN stats  - tie3
 16i: SPN trace  - cut10
 16j: SPN trace  - lateT
-16k: SPN trace  - unsorted
-16l: SPN stats  - unsorted
-16m: SPN trace  - deep  (model only)
-16n: SPN stats  - deep  (model only)
+16k: SPN trace  - deep  (model only)
+16l: SPN stats  - deep  (model only)
 17a: SRT trace  - easy
 17b: SRT stats  - easy
 17c: SRT trace  - preempt
@@ -68,10 +60,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 17h: SRT stats  - tie3
 17i: SRT trace  - cut10
 17j: SRT trace  - lateT
-17k: SRT trace  - unsorted
-17l: SRT stats  - unsorted
-17m: SRT trace  - deep  (model only)
-17n: SRT stats  - deep  (model only)
+17k: SRT trace  - deep  (model only)
+17l: SRT stats  - deep  (model only)
 18a: HRRN trace  - easy
 18b: HRRN stats  - easy
 18c: HRRN trace  - preempt
@@ -82,10 +72,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 18h: HRRN stats  - tie3
 18i: HRRN trace  - cut10
 18j: HRRN trace  - lateT
-18k: HRRN trace  - unsorted
-18l: HRRN stats  - unsorted
-18m: HRRN trace  - deep  (model only)
-18n: HRRN stats  - deep  (model only)
+18k: HRRN trace  - deep  (model only)
+18l: HRRN stats  - deep  (model only)
 19a: FB-1 trace  - easy
 19b: FB-1 stats  - easy
 19c: FB-1 trace  - preempt
@@ -96,10 +84,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 19h: FB-1 stats  - tie3
 19i: FB-1 trace  - cut10
 19j: FB-1 trace  - lateT
-19k: FB-1 trace  - unsorted
-19l: FB-1 stats  - unsorted
-19m: FB-1 trace  - deep
-19n: FB-1 stats  - deep
+19k: FB-1 trace  - deep
+19l: FB-1 stats  - deep
 20a: FB-2i trace  - easy
 20b: FB-2i stats  - easy
 20c: FB-2i trace  - preempt
@@ -110,10 +96,8 @@ Lines marked (model only) have no hand-worked timeline; everything else was also
 20h: FB-2i stats  - tie3
 20i: FB-2i trace  - cut10  (model only)
 20j: FB-2i trace  - lateT
-20k: FB-2i trace  - unsorted
-20l: FB-2i stats  - unsorted
-20m: FB-2i trace  - deep
-20n: FB-2i stats  - deep
+20k: FB-2i trace  - deep
+20l: FB-2i stats  - deep
 21a: Aging trace - A3 vs B1 q=1
 21b: Aging trace - equal priority q=1
 21c: Aging trace - equal priority q=2

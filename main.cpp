@@ -1,486 +1,100 @@
-#include <sstream>
-#include <iostream>
-#include <iomanip>
-#include <string>
-#include <vector>
-#include <queue>
-
+#include "common.h"
 using namespace std;
 
-struct Process {
-    string name;
-    int arrival;
-    int service;
-    int start;
-    int finish;
-    int remaining;
-};
+struct Policy { int id, q; };
 
-void readProcesses(vector<Process>& processes, int n) {
-
-    string line;
-
-   
-    getline(cin, line);
-
-    for (int i = 0; i < n; i++) {
-
-        Process p;
-
-        getline(cin, line);
-
-        stringstream ss(line);
-
-        
-        getline(ss, p.name, ',');
-
-      
-        ss >> p.arrival;
-
-        
-        ss.ignore();
-
-        
-        ss >> p.service;
-
-        p.start = 0;
-        p.finish = 0;
-        p.remaining = p.service;
-
-        processes.push_back(p);
+static string label(const Policy& p) {
+    switch (p.id) {
+        // case 1: return "FCFS";
+        // case 2: return "RR-" + to_string(p.q);
+        // case 3: return "SPN";
+        // case 4: return "SRT";
+        case 5: return "HRRN";
+        case 6: return "FB-1";
+        case 7: return "FB-2i";
+        default: return "Aging";
     }
 }
 
-
-void sortByArrival(vector<Process>& processes) {
-
-    int n = processes.size();
-
-    for (int i = 0; i < n - 1; i++) {
-
-        for (int j = 0; j < n - i - 1; j++) {
-
-            if (processes[j].arrival > processes[j + 1].arrival) {
-
-                Process temp = processes[j];
-
-                processes[j] = processes[j + 1];
-
-                processes[j + 1] = temp;
-            }
+// "trace": one row per process, '*' running, '.' ready, ' ' not in the system
+static void printTrace(const Policy& pol, const vector<Proc>& P, int T, const Result& r) {
+    printf("%-6s", label(pol).c_str());
+    for (int t = 0; t <= T; t++) printf("%d ", t % 10);
+    printf("\n");
+    printf("%s\n", string(6 + 2 * (T + 1), '-').c_str());
+    for (size_t i = 0; i < P.size(); i++) {
+        printf("%-6c", P[i].name);
+        for (int t = 0; t < T; t++) {
+            char c = ' ';
+            if (r.timeline[t] == (int)i) c = '*';
+            else if (P[i].arrival <= t && (r.finish[i] == -1 || t < r.finish[i])) c = '.';
+            printf("|%c", c);
         }
+        printf("| \n");
     }
+    printf("%s\n\n", string(6 + 2 * (T + 1), '-').c_str());
 }
 
-void runFCFS(vector<Process>& processes) {
-
-    int currentTime = 0;
-
-    for (size_t  i = 0; i < processes.size(); i++) {
-
-       
-        if (currentTime < processes[i].arrival) {
-            currentTime = processes[i].arrival;
-        }
-
-        processes[i].start = currentTime;
-
-        processes[i].finish = currentTime + processes[i].service;
-
-        currentTime = processes[i].finish;
+// "stats": finish / turnaround / normalized turnaround and their means
+static void printStats(const Policy& pol, const vector<Proc>& P, const Result& r) {
+    int n = P.size();
+    printf("%s\n", label(pol).c_str());
+    printf("Process    |"); for (auto& p : P) printf("  %c  |", p.name); printf("\n");
+    printf("Arrival    |"); for (auto& p : P) printf("%3d  |", p.arrival); printf("\n");
+    printf("Service    |"); for (auto& p : P) printf("%3d  |", p.service); printf(" Mean|\n");
+    printf("Finish     |");
+    for (int i = 0; i < n; i++) { if (r.finish[i] < 0) printf("  -  |"); else printf("%3d  |", r.finish[i]); }
+    printf("-----|\n");
+    double sumT = 0, sumN = 0; int cnt = 0;
+    printf("Turnaround |");
+    for (int i = 0; i < n; i++) {
+        if (r.finish[i] < 0) { printf("  -  |"); continue; }
+        int tr = r.finish[i] - P[i].arrival; sumT += tr; cnt++;
+        printf("%3d  |", tr);
     }
-}
-void runRR(vector<Process>& processes, int quantum,int lastInstant, vector<vector<char>>& timeline) {
-
-    queue<int> ready;
-
-    int n = processes.size();
-    int current = -1;
-    int quantumLeft = 0;
-    int completed = 0;
-    int nextProcess = 0;
-    int currentTime = 0;
-
-    
-    timeline.resize(n, vector<char>(lastInstant + 1, ' '));
-
-    while (completed < n) {
-
-       
-        while (nextProcess < n && processes[nextProcess].arrival <= currentTime) {
-
-            ready.push(nextProcess);
-            nextProcess++;
-        }
-
-        //  Check if the current process finished or used its quantum
-        if (current != -1 && (processes[current].remaining == 0 || quantumLeft == 0)) {
-
-            if (processes[current].remaining > 0) {
-                ready.push(current);
-            }
-            else {
-                completed++;
-                processes[current].finish = currentTime;
-            }
-
-            current = -1;
-        }
-
-        //  Select the next process
-        if (current == -1 && !ready.empty()) {
-
-            current = ready.front();
-            ready.pop();
-
-            quantumLeft = quantum;
-        }
-
-        
-        if (current != -1) {
-
-            if (currentTime <= lastInstant) {
-                timeline[current][currentTime] = '*';
-            }
-
-            processes[current].remaining--;
-            quantumLeft--;
-
-            
-            if (processes[current].remaining == 0) {
-                processes[current].finish = currentTime + 1;
-            }
-        }
-
-        //  processes  waiting
-        if (currentTime <= lastInstant) {
-
-            for (int i = 0; i < n; i++) {
-
-                if (i != current &&
-                    processes[i].arrival <= currentTime &&
-                    processes[i].remaining > 0) {
-
-                    timeline[i][currentTime] = '.';
-                }
-            }
-        }
-
-        currentTime++;
+    printf("%5.2f|\n", cnt ? sumT / cnt : 0.0);
+    printf("NormTurn   |");
+    for (int i = 0; i < n; i++) {
+        if (r.finish[i] < 0) { printf("  -  |"); continue; }
+        double nt = double(r.finish[i] - P[i].arrival) / P[i].service; sumN += nt;
+        printf("%5.2f|", nt);
     }
+    printf("%5.2f|\n\n", cnt ? sumN / cnt : 0.0);
 }
 
-void printTrace(vector<Process>& processes, int lastInstant) {
-
-    cout << "FCFS  ";
-
-    
-    for (int t = 0; t <= lastInstant; t++) {
-        cout << t % 10 << " ";
-    }
-
-    cout << endl;
-
-    cout << "------------------------------------------------" << endl;
-
-    
-    for (size_t  i = 0; i < processes.size(); i++) {
-
-        cout << left << setw(6) << processes[i].name;
-
-        for (int t = 0; t <= lastInstant; t++) {
-
-            cout << "|";
-
-            if (t >= processes[i].start && t < processes[i].finish) {
-                cout << "*";
-            }
-            else if (t >= processes[i].arrival && t < processes[i].start) {
-                cout << ".";
-            }
-            else {
-                cout << " ";
-            }
-        }
-
-        cout << endl;
-    }
-
-    cout << "------------------------------------------------" << endl;
-    cout << endl;
-}
-
-void printRRTrace(vector<Process>& processes,vector<vector<char>>& timeline,int lastInstant, int quantum) {
-
-    cout << "RR-" << quantum << "  ";
-
-    for (int t = 0; t <= lastInstant; t++) {
-        cout << t % 10 << " ";
-    }
-
-    cout << endl;
-    cout << "------------------------------------------------" << endl;
-
-    for (size_t i = 0; i < processes.size(); i++) {
-
-        cout << left << setw(6) << processes[i].name;
-
-        for (int t = 0; t <= lastInstant; t++) {
-            cout << "|" << timeline[i][t];
-        }
-
-        cout << endl;
-    }
-
-    cout << "------------------------------------------------" << endl;
-    cout << endl;
-}
-
-
-void printRow(string title, vector<int>& values) {
-
-    cout << left << setw(11) << title << "|";
-
-    for (size_t i = 0; i < values.size(); i++) {
-        cout << " " << right << setw(2) << values[i] << "  |";
-    }
-
-    cout << endl;
-}
-
-
-void printStats(vector<Process>& processes) {
-
-    int n = processes.size();
-
-    vector<int> arrival;
-    vector<int> service;
-    vector<int> finish;
-    vector<int> turnaround;
-
-    double totalTurnaround = 0;
-    double totalNormTurn = 0;
-
-    
+int main() {
+    string mode, policies;
+    int T, n;
+    getline(cin, mode);
+    getline(cin, policies);
+    cin >> T >> n;
+    vector<Proc> P(n);
     for (int i = 0; i < n; i++) {
-
-        arrival.push_back(processes[i].arrival);
-
-        service.push_back(processes[i].service);
-
-        finish.push_back(processes[i].finish);
-
-        int turn = processes[i].finish - processes[i].arrival;
-
-        turnaround.push_back(turn);
-
-        totalTurnaround += turn;
-
-        totalNormTurn += (double)turn / processes[i].service;
+        string line; cin >> line;
+        for (char& c : line) if (c == ',') c = ' ';
+        istringstream is(line);
+        string nm; is >> nm >> P[i].arrival >> P[i].service;
+        P[i].name = nm[0];
     }
-       
-    
-   
-    cout << "FCFS" << endl;
+    // trim CR/spaces from the mode line
+    while (!mode.empty() && isspace((unsigned char)mode.back())) mode.pop_back();
 
-    cout << left << setw(11) << "Process" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << "  " << processes[i].name << "  |";
-    }
-
-    cout << endl;
-    
-
-     printRow("Arrival", arrival);
-    
-    
-    cout << left << setw(11) << "Service" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << service[i] << "  |";}
-
-    cout << " Mean|" << endl;
-
-    cout << left << setw(11) << "Finish" << "|"; 
-
-    for (int i = 0; i < n; i++) {
-      cout << " " << right << setw(2) << finish[i] << "  |";
-    }
-
-    cout << "-----|" << endl;
-
-    cout << left << setw(11) << "Turnaround" << "|";
-
-    for (int i = 0; i < n; i++) {
-       cout << " " << right << setw(2) << turnaround[i] << "  |";;
-    }
-
-    cout << fixed << setprecision(2);
-    cout << right << setw(5) << totalTurnaround / n << "|" << endl;
-
-    cout << left << setw(11) << "NormTurn" << "|";
-
-   for (int i = 0; i < n; i++) {
-
-     double normTurn = (double)turnaround[i] / service[i];
-
-     cout << right << fixed << setprecision(2)
-         << setw(5) << normTurn << "|";
-}
-
-     cout << right << fixed << setprecision(2)
-       << setw(5) << totalNormTurn / n << "|" << endl;
-       cout << endl;
-       }
-       
-void printRRStats(vector<Process>& processes, int quantum) {
-
-    int n = processes.size();
-
-    vector<int> arrival;
-    vector<int> service;
-    vector<int> finish;
-    vector<int> turnaround;
-
-    double totalTurnaround = 0;
-    double totalNormTurn = 0;
-
-    for (int i = 0; i < n; i++) {
-
-        arrival.push_back(processes[i].arrival);
-        service.push_back(processes[i].service);
-        finish.push_back(processes[i].finish);
-
-        int turn = processes[i].finish - processes[i].arrival;
-
-        turnaround.push_back(turn);
-
-        totalTurnaround += turn;
-        totalNormTurn += (double)turn / processes[i].service;
-    }
-
-    cout << "RR-" << quantum << endl;
-
-    cout << left << setw(11) << "Process" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << "  " << processes[i].name << "  |";
-    }
-
-    cout << endl;
-
-    printRow("Arrival", arrival);
-
-    cout << left << setw(11) << "Service" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << service[i] << "  |";
-    }
-
-    cout << " Mean|" << endl;
-
-    cout << left << setw(11) << "Finish" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << finish[i] << "  |";
-    }
-
-    cout << "-----|" << endl;
-
-    cout << left << setw(11) << "Turnaround" << "|";
-
-    for (int i = 0; i < n; i++) {
-        cout << " " << right << setw(2) << turnaround[i] << "  |";
-    }
-
-    cout << fixed << setprecision(2);
-    cout << right << setw(5) << totalTurnaround / n << "|" << endl;
-
-    cout << left << setw(11) << "NormTurn" << "|";
-
-    for (int i = 0; i < n; i++) {
-
-        double normTurn = (double)turnaround[i] / service[i];
-
-        cout << right << fixed << setprecision(2)
-             << setw(5) << normTurn << "|";
-    }
-
-    cout << right << fixed << setprecision(2)
-         << setw(5) << totalNormTurn / n << "|" << endl;
-
-    cout << endl;
-}       
-
-
-
-   int main() {
-
-    string mode;
-    string policyLine;
-
-    int lastInstant;
-    int n;
-
-    cin >> mode;
-    cin >> policyLine;
-    cin >> lastInstant;
-    cin >> n;
-
-    int policy = policyLine[0] - '0';
-    int quantum = 1;
-
-   
-    for (size_t  i = 0; i < policyLine.length(); i++) {
-
-        if (policyLine[i] == '-') {
-
-            quantum = 0;
-
-            for (size_t  j = i + 1; j < policyLine.length(); j++) {
-                quantum = quantum * 10 + (policyLine[j] - '0');
-            }
-
-            break;
+    vector<Policy> list;
+    {   // "1,2-4,6" -> policies
+        for (char& c : policies) if (c == ',') c = ' ';
+        istringstream ps(policies); string tok;
+        while (ps >> tok) {
+            Policy p{0, 1};
+            size_t dash = tok.find('-');
+            p.id = stoi(tok.substr(0, dash));
+            if (dash != string::npos) p.q = stoi(tok.substr(dash + 1));
+            list.push_back(p);
         }
     }
-
-    vector<Process> processes;
-
-    readProcesses(processes, n);
-
-    sortByArrival(processes);
-
-    if (policy == 1) {
-
-        runFCFS(processes);
-
-        if (mode == "trace") {
-            printTrace(processes, lastInstant);
-        }
-        else if (mode == "stats") {
-            printStats(processes);
-        }
+    for (auto& pol : list) {
+        Result r = simulate(pol.id, pol.q, P, T);
+        if (mode == "trace") printTrace(pol, P, T, r);
+        else printStats(pol, P, r);
     }
-
-    else if (policy == 2) {
-
-    vector<vector<char>> timeline;
-
-    runRR(processes, quantum, lastInstant, timeline);
-
-    if (mode == "trace") {
-        printRRTrace(processes, timeline, lastInstant, quantum);
-    }
-    else if (mode == "stats") {
-        printRRStats(processes, quantum);
-    }
-}
-
     return 0;
 }
-
-
-
-

@@ -13,6 +13,6 @@ struct Result { vector<int> timeline, finish; };    // timeline[t] = index of ru
 // Result simulateSRT  (const vector<Proc>& P, int T);
 Result simulateHRRN (const vector<Proc>& P, int T);
 Result simulateFB   (const vector<Proc>& P, int T, bool powerOfTwo);   // fb.cpp (FB-1 / FB-2i)
-// Result simulateAging(const vector<Proc>& P, int q, int T);
+Result simulateAging(const vector<Proc>& P, int q, int T);
 
 Result simulate(int policy, int q, const vector<Proc>& P, int T);

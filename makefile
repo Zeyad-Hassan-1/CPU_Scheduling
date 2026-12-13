@@ -2,7 +2,7 @@ SHELL := /bin/bash
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2
 # SRC = main.cpp scheduler.cpp fb.cpp fcfs.cpp rr.cpp spn.cpp srt.cpp hrrn.cpp aging.cpp
-SRC = main.cpp scheduler.cpp fb.cpp hrrn.cpp
+SRC = main.cpp scheduler.cpp fb.cpp hrrn.cpp aging.cpp
 
 # build the program required by the lab (binary name: lab6)
 lab6: $(SRC) common.h
